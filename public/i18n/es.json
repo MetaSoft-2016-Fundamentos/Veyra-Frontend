@@ -3,21 +3,25 @@
   "allergies": "Alergias",
   "vital-signs": "Signos Vitales",
   "Search": "Buscar",
-  "Enter the name": "Ingrese el nombre",
+  "Enter the name": "Ingresa el nombre",
   "Search by ID or severity": "Buscar por ID o severidad",
   "allergenName": "Nombre del Alérgeno",
   "reaction": "Reacción",
   "severityLevel": "Nivel de Severidad",
   "typeOfAllergy": "Tipo de Alergia",
   "measurementId": "ID de Medición",
+  "temperature": "Temperatura",
+  "heartRate": "Frecuencia Cardíaca",
+  "bloodPressure": "Presión Arterial",
+  "oxygenSaturation": "Saturación de Oxígeno",
+  "respiratoryRate": "Frecuencia Respiratoria",
+  "registeredAt": "Registrado El",
   "no-allergies": "No hay alergias registradas",
   "no-vital-signs": "No hay signos vitales registrados",
   "go-back": "Volver",
   "allergies.add": "Agregar Alergia",
   "vital-signs.add": "Agregar Signo Vital",
   "devices.list-title": "Lista de dispositivos",
-  "Search": "Buscar",
-  "Enter the name": "Ingresa el nombre",
   "device-id": "ID del dispositivo",
   "assignedBy": "Asignado por",
   "assignedAt": "Asignado en",
@@ -59,6 +63,25 @@
       "admin-support-panel": "Soporte Administrativo",
       "user": "Usuario",
       "user-panel": "Usuario"
+    },
+    "SET_PASSWORD": {
+      "TITLE": "Establece tu contraseña",
+      "SUBTITLE": "Crea una contraseña para activar tu cuenta",
+      "PASSWORD_LABEL": "Nueva contraseña",
+      "CONFIRM_LABEL": "Confirmar contraseña",
+      "TOGGLE_PASSWORD": "Mostrar u ocultar contraseña",
+      "SUBMIT": "Guardar contraseña",
+      "SUBMITTING": "Guardando...",
+      "BACK_TO_SIGN_IN": "Volver a iniciar sesión",
+      "INVALID_TOKEN_TITLE": "Enlace inválido",
+      "INVALID_TOKEN_MESSAGE": "El enlace de activación no es válido o ya expiró.",
+      "ERRORS": {
+        "PASSWORD_REQUIRED": "La contraseña es obligatoria",
+        "PASSWORD_MIN_LENGTH": "Debe tener al menos 6 caracteres",
+        "CONFIRM_REQUIRED": "Confirma tu contraseña",
+        "PASSWORD_MISMATCH": "Las contraseñas no coinciden",
+        "INVALID_TOKEN": "Token inválido o expirado."
+      }
     }
   },
   "welcome": {
@@ -101,9 +124,7 @@
     "new": {
       "title": "Nuevo Medicamento"
     },
-    "edit": {
-      "title": "Editar Medicamento"
-    },
+    "edit": "Editar",
     "basic-info": "Información Básica",
     "inventory-info": "Información de Inventario",
     "batch-supplier-info": "Información de Lote y Proveedor",
@@ -140,7 +161,6 @@
     "register": "Registrar Medicamento",
     "update": "Actualizar Medicamento",
     "cancel": "Cancelar",
-    "edit": "Editar",
     "select-image": "Seleccionar Imagen",
     "max-size": "Máximo 5MB",
     "optional": "Opcional",
@@ -398,62 +418,93 @@
   },
   "activities": {
     "title": "Actividades",
+    "showing": "Mostrando {{ count }} actividades",
+    "search-placeholder": "Buscar actividades...",
+    "pagination": {
+      "page": "Página {{ current }} de {{ total }}"
+    },
+    "no-activities": "No hay actividades registradas.",
+    "add-new": "Agregar",
+    "filter-btn": "Filtrar",
+    "status-filters": {
+      "label": "Filtrar por estado",
+      "all": "Todos los estados",
+      "pending": "Pendiente",
+      "in-progress": "En progreso",
+      "completed": "Completado"
+    },
     "filters": {
       "all": "Todas",
-      "recreational": "Recreativas",
-      "medical": "Médicas",
-      "physical": "Físicas",
-      "social": "Sociales"
+      "meal": "Alimentación",
+      "bath": "Higiene",
+      "risk-profile": "Evaluación",
+      "recreational": "Recreativa"
     },
-    "showing": "Mostrando {{ count }} actividades",
-    "no-activities": "No hay actividades registradas.",
     "columns": {
       "activity": "ACTIVIDAD",
       "category": "CATEGORÍA",
-      "datetime": "FECHA Y HORA",
       "status": "ESTADO",
+      "recurring": "RECURRENCIA",
       "actions": "ACCIONES"
     },
+    "types": {
+      "meal": "Alimentación",
+      "bath": "Higiene",
+      "risk_profile": "Evaluación de riesgo",
+      "recreational": "Recreativa"
+    },
     "status": {
-      "pending": "Programado",
+      "pending": "Pendiente",
       "in_progress": "En curso",
       "completed": "Completado"
     },
-    "types": {
-      "meal": "Médica",
-      "bath": "Física",
-      "risk_profile": "Recreativa"
+    "days": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "actions": {
+      "edit": "Editar actividad",
+      "delete": "Eliminar actividad"
     },
     "detail": {
-      "title": "Detalles de actividad",
+      "title": "Detalles de la actividad",
       "name-label": "NOMBRE DE LA ACTIVIDAD",
-      "date-label": "FECHA Y HORA",
       "category-label": "CATEGORÍA",
-      "description-label": "DESCRIPCIÓN",
+      "status-label": "ESTADO",
+      "recurring-label": "DÍAS DE RECURRENCIA",
       "close": "Cerrar",
       "edit": "Editar actividad"
     },
     "add": {
       "title": "Agregar actividad",
       "subtitle": "Configura una nueva actividad para el calendario de residentes.",
-      "name": "Nombre de la actividad",
-      "name-placeholder": "ej. Taller de Pintura Matutino",
-      "description": "Descripción de la actividad",
-      "description-placeholder": "Detalla los objetivos y materiales necesarios...",
-      "date": "Fecha",
-      "hour": "Hora",
+      "title-field": "Título de la actividad",
+      "title-placeholder": "Título de la actividad...",
       "category": "Categoría",
+      "recurring": "Recurrencia",
+      "recurring-on": "Se repite semanalmente",
+      "recurring-off": "No se repite",
+      "recurring-days": "Repetir los días",
       "save": "Guardar actividad",
       "cancel": "Cancelar"
     },
     "edit": {
-      "title": "Actualizar actividad",
-      "subtitle": "Configura una nueva actividad para el calendario de residentes.",
-      "save": "Actualizar Actividad",
+      "title": "Editar actividad",
+      "subtitle": "Actualiza los detalles de la actividad.",
+      "save": "Actualizar actividad",
       "cancel": "Cancelar"
     },
-    "add-new": "Agregar",
-    "filter-btn": "Filtrar"
+    "delete": {
+      "title": "Eliminar actividad",
+      "confirm": "¿Estás seguro de que deseas eliminar esta actividad? Esta acción no se puede deshacer.",
+      "confirm-btn": "Eliminar",
+      "cancel": "Cancelar"
+    }
   },
   "relatives": {
     "title": "Familiares",
@@ -541,5 +592,99 @@
       "status": "Estado",
       "close": "Cerrar"
     }
+  },
+  "tracking": {
+    "devices": {
+      "title": "Dispositivos de Seguimiento",
+      "subtitle": "Gestión centralizada de sensores IoT y rastreadores GPS.",
+      "register-new": "Registrar Nuevo Dispositivo",
+      "inventory-title": "Inventario Activo",
+      "mac-address": "DISPOSITIVO / DIRECCIÓN MAC",
+      "device-type": "CATEGORÍA",
+      "resident": "RESIDENTE",
+      "assigned-at": "ASIGNADO EL",
+      "status": "ESTADO",
+      "actions": "ACCIONES",
+      "edit": "Editar dispositivo",
+      "assign": "Asignar a residente",
+      "unassign": "Desasignar",
+      "unassign-success": "Dispositivo desasignado correctamente",
+      "status-changed": "Estado actualizado",
+      "no-data": "No hay dispositivos registrados",
+      "unassigned": "Sin asignar",
+      "stats": {
+        "total": "Total",
+        "registered": "Dispositivos Registrados",
+        "available": "Disponibles",
+        "ready": "Listos para Asignar",
+        "assigned": "Asignados",
+        "in-use": "En Uso",
+        "disabled": "No Disponibles",
+        "offline": "Problemas de Conexión"
+      },
+      "status-options": {
+        "available": "Disponible",
+        "assigned": "Asignado",
+        "unavailable": "No Disponible"
+      },
+      "detail": {
+        "title": "Detalle del Dispositivo",
+        "view": "Ver detalle",
+        "not-found": "Dispositivo no encontrado",
+        "back": "Volver",
+        "cancel": "Cancelar",
+        "edit": "Editar dispositivo",
+        "device-info": "Información del dispositivo",
+        "gps-desc": "Rastreador de ubicación GPS",
+        "vital-desc": "Monitor de signos vitales",
+        "assigned-resident": "Residente asignado",
+        "available": "Ningún residente asignado",
+        "nursing-home": "Residencia geriátrica",
+        "resident-id": "ID del residente"
+      },
+      "form": {
+        "new-title": "Registrar Dispositivo",
+        "edit-title": "Editar Dispositivo",
+        "assign-title": "Asignar Dispositivo",
+        "device-type": "Tipo de dispositivo",
+        "mac-address": "Dirección MAC",
+        "select-resident": "Seleccionar residente",
+        "register": "Registrar",
+        "update": "Actualizar",
+        "assign": "Asignar",
+        "cancel": "Cancelar"
+      }
+    },
+    "Search vital signs": "Buscar signos vitales",
+    "Temperature": "Temperatura",
+    "Heart Rate": "Frecuencia cardíaca",
+    "Blood Pressure": "Presión arterial",
+    "Oxygen": "Oxígeno",
+    "Respiratory Rate": "Frecuencia respiratoria",
+    "Registered At": "Registrado el"
+  },
+  "medical-conditions": {
+    "loading": "Cargando...",
+    "title": "Condiciones médicas",
+    "new-title": "Nueva condición médica",
+    "add": "Agregar condición médica",
+    "diagnosis-name": "Diagnóstico",
+    "diagnosis-date": "Fecha de diagnóstico",
+    "status": "Estado",
+    "notes": "Notas",
+    "no-medical-conditions": "No hay condiciones médicas registradas",
+    "search": "Ingrese el diagnóstico",
+    "medical-condition": "Condición médica",
+    "select-diagnosis-date": "Seleccione la fecha de diagnóstico",
+    "diagnosis-name-required": "El diagnóstico es obligatorio",
+    "diagnosis-date-required": "La fecha de diagnóstico es obligatoria",
+    "status-required": "El estado es obligatorio",
+    "notes-required": "Las notas son obligatorias",
+    "active": "Activo",
+    "controlled": "Controlado",
+    "recovered": "Recuperado",
+    "chronic": "Crónico",
+    "cancel": "Cancelar",
+    "save": "Agregar"
   }
 }
