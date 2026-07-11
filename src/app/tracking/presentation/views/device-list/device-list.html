@@ -176,6 +176,13 @@
                 </button>
               }
 
+              @if (supportsLocationTracking(device.deviceType)) {
+                <button mat-menu-item (click)="viewLocation(device.id)">
+                  <mat-icon>location_on</mat-icon>
+                  <span>{{ 'tracking.devices.view-location' | translate }}</span>
+                </button>
+              }
+
               <mat-divider />
 
               @if (device.status === DeviceStatus.AVAILABLE

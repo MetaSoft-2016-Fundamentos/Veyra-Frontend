@@ -29,6 +29,7 @@ import {
   deviceTypeLabelKey,
   isAssignableDeviceType,
   isEdgeGateway,
+  supportsLocationTracking,
   supportsTelemetry
 } from '../../../domain/model/device-type.helpers';
 import { Device } from '../../../domain/model/device.entity';
@@ -62,6 +63,7 @@ export class DeviceList implements AfterViewChecked {
   readonly isEdgeGateway = isEdgeGateway;
   readonly isAssignableDeviceType = isAssignableDeviceType;
   readonly supportsTelemetry = supportsTelemetry;
+  readonly supportsLocationTracking = supportsLocationTracking;
   readonly deviceTypeIcon = deviceTypeIcon;
   readonly deviceTypeIconClass = deviceTypeIconClass;
   readonly deviceTypeLabelKey = deviceTypeLabelKey;
@@ -119,6 +121,7 @@ export class DeviceList implements AfterViewChecked {
 
   viewDevice(id: number): void { this.router.navigate(trackingNav.deviceDetail(id)).then(); }
   assignDevice(id: number): void { this.router.navigate(trackingNav.deviceAssign(id)).then(); }
+  viewLocation(id: number): void { this.router.navigate(trackingNav.deviceLocation(id)).then(); }
 
   unassignDevice(device: Device): void {
     const ref = this.dialog.open(UnassignDeviceDialog, {

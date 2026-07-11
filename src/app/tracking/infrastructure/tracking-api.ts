@@ -24,6 +24,8 @@ import {DeviceByIdApiEndpoint} from './device-by-id-api-endpoint';
 import {MeasurementsApiEndpoint} from './measurements-api-endpoint';
 import {Measurement} from '../domain/model/measurement.entity';
 import {DeviceAssembler} from './device-assembler';
+import {MockLocationSource} from './mock-location-source';
+import {DeviceLocation} from '../domain/model/device-location.entity';
 
 @Injectable({ providedIn: 'root' })
 export class TrackingApi extends BaseApi {
@@ -36,6 +38,8 @@ export class TrackingApi extends BaseApi {
   private readonly changeIotStatusEndpoint: ChangeIotStatusApiEndpoint;
   private readonly deviceByIdEndpoint: DeviceByIdApiEndpoint;
   private readonly measurementsEndpoint: MeasurementsApiEndpoint;
+  // TODO(backend): swap for a real LocationsApiEndpoint once GET /api/v1/locations exists.
+  private readonly locationSource = new MockLocationSource();
   private readonly deviceAssembler = new DeviceAssembler();
 
   constructor(http: HttpClient) {
@@ -86,5 +90,9 @@ export class TrackingApi extends BaseApi {
 
   getDeviceMeasurements(deviceId: number, limit = 50): Observable<Measurement[]> {
     return this.measurementsEndpoint.getDeviceMeasurements(deviceId, limit);
+  }
+
+  getLatestDeviceLocation(deviceId: number): Observable<DeviceLocation> {
+    return this.locationSource.getLatestDeviceLocation(deviceId);
   }
 }

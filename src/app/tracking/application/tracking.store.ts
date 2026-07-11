@@ -13,6 +13,7 @@ import {ChangeDeviceStatusCommand} from '../domain/model/change-device-status.co
 import {ChangeIotStatusCommand} from '../domain/model/change-iot-status.command';
 import {Measurement} from '../domain/model/measurement.entity';
 import {DeviceType} from '../domain/model/device-type.enum';
+import {DeviceLocation} from '../domain/model/device-location.entity';
 
 @Injectable({ providedIn: 'root' })
 export class TrackingStore {
@@ -32,6 +33,13 @@ export class TrackingStore {
   readonly measurementsLoading = this.measurementsLoadingSignal.asReadonly();
   private readonly measurementsErrorSignal = signal<string | null>(null);
   readonly measurementsError = this.measurementsErrorSignal.asReadonly();
+
+  private readonly locationSignal = signal<DeviceLocation | null>(null);
+  readonly deviceLocation = this.locationSignal.asReadonly();
+  private readonly locationLoadingSignal = signal<boolean>(false);
+  readonly locationLoading = this.locationLoadingSignal.asReadonly();
+  private readonly locationErrorSignal = signal<string | null>(null);
+  readonly locationError = this.locationErrorSignal.asReadonly();
 
   readonly totalDevices = computed(() => this.devices().length);
   readonly availableDevices = computed(() =>
@@ -110,6 +118,28 @@ export class TrackingStore {
   clearMeasurements(): void {
     this.measurementsSignal.set([]);
     this.measurementsErrorSignal.set(null);
+  }
+
+  loadDeviceLocation(deviceId: number): void {
+    this.locationLoadingSignal.set(true);
+    this.locationErrorSignal.set(null);
+    this.trackingApi.getLatestDeviceLocation(deviceId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: location => {
+          this.locationSignal.set(location);
+          this.locationLoadingSignal.set(false);
+        },
+        error: err => {
+          this.locationLoadingSignal.set(false);
+          this.locationErrorSignal.set(apiErrorKey('errors.tracking.load-location', err));
+        }
+      });
+  }
+
+  clearDeviceLocation(): void {
+    this.locationSignal.set(null);
+    this.locationErrorSignal.set(null);
   }
 
   private deviceFromResource(resource: DeviceResource): Device {

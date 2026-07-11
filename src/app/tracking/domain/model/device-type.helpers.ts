@@ -12,6 +12,10 @@ export function supportsTelemetry(deviceType: string): boolean {
   return deviceType === DeviceType.VITAL_SIGNS || deviceType === DeviceType.GPS;
 }
 
+export function supportsLocationTracking(deviceType: string): boolean {
+  return deviceType === DeviceType.GPS;
+}
+
 export function deviceTypeIcon(deviceType: string): string {
   if (deviceType === DeviceType.EDGE_GATEWAY) return 'router';
   if (deviceType === DeviceType.GPS) return 'location_on';

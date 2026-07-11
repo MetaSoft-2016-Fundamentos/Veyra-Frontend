@@ -4,6 +4,35 @@ html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 /*
+ * Leaflet injects marker HTML outside Angular's component view, so it never
+ * receives component-scoped styles — this must live in a global stylesheet.
+ */
+.device-location-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-location-marker .marker-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(46, 125, 50, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-location-marker .marker-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2e7d32;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #2e7d32;
+}
+
+/*
  * Vistas hijas del shell (router bajo MainLayout): el host se inserta junto a
  * <router-outlet> y por encapsulación no recibe estilos del layout; aquí se
  * fuerza contención (min-width: 0) para que flex/grid no desborden el ancho útil.

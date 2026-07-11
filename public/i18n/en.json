@@ -687,6 +687,7 @@
       "activate-iot": "Enable IoT access",
       "revoke-iot": "Revoke IoT access",
       "view-telemetry": "View telemetry",
+      "view-location": "View location",
       "not-applicable": "Not applicable",
       "no-data": "No devices registered",
       "unassigned": "Unassigned",
@@ -749,7 +750,14 @@
         "last-reading": "Last reading",
         "no-telemetry": "No telemetry received yet",
         "telemetry-history": "Recent readings",
-        "timestamp": "Time"
+        "timestamp": "Time",
+        "map": {
+          "refresh": "Refresh",
+          "back": "Back to device",
+          "last-update": "Last update",
+          "no-location": "No location received yet",
+          "accuracy-note": "Location refreshes automatically every 5 seconds."
+        }
       },
       "form": {
         "new-title": "Register device",
@@ -1141,7 +1149,8 @@
       "assign-device": "Could not assign the device.",
       "unassign-device": "Could not unassign the device.",
       "change-status": "Could not change device status.",
-      "change-iot-status": "Could not change IoT status."
+      "change-iot-status": "Could not change IoT status.",
+      "load-location": "Could not load the device location."
     },
     "hcm": {
       "create-staff": "Could not create staff member.",
@@ -1538,6 +1547,11 @@
           "title": "Device details",
           "module": "Tracking",
           "description": "Device information and telemetry"
+        },
+        "location": {
+          "title": "Device location",
+          "module": "Tracking",
+          "description": "Live GPS location on the map"
         }
       }
     },

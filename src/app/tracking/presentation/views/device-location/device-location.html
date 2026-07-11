@@ -1,0 +1,73 @@
+<div class="location-wrapper">
+
+  @if (store.loading() && !device) {
+    <div class="loading-wrap">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  }
+
+  @if (!store.loading() && !device && deviceId) {
+    <div class="not-found">
+      <mat-icon>device_unknown</mat-icon>
+      <p>{{ 'tracking.devices.detail.not-found' | translate }}</p>
+      <button mat-stroked-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        {{ 'tracking.devices.detail.back' | translate }}
+      </button>
+    </div>
+  }
+
+  @if (device) {
+    <section class="overview-bar">
+      <div class="overview-main">
+        <div class="device-hero">
+          <div class="device-icon-wrap icon-gps">
+            <mat-icon>location_on</mat-icon>
+          </div>
+          <div class="device-copy">
+            <div class="device-name">{{ device.externalDeviceId }}</div>
+            <div class="device-sub">{{ 'tracking.devices.detail.gps-desc' | translate }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overview-actions">
+        <button mat-stroked-button type="button" (click)="refreshLocation()">
+          <mat-icon>refresh</mat-icon>
+          {{ 'tracking.devices.detail.map.refresh' | translate }}
+        </button>
+        <button mat-flat-button class="btn-back" type="button" (click)="goBack()">
+          <mat-icon>arrow_back</mat-icon>
+          {{ 'tracking.devices.detail.map.back' | translate }}
+        </button>
+      </div>
+    </section>
+
+    <mat-card appearance="outlined" class="map-card">
+      <mat-card-content>
+        @if (store.locationError()) {
+          <div class="error-banner">
+            <mat-icon>error_outline</mat-icon>
+            {{ store.locationError() | translate }}
+          </div>
+        }
+
+        <div #mapContainer class="map-container"></div>
+
+        @if (store.deviceLocation(); as location) {
+          <p class="last-reading">
+            {{ 'tracking.devices.detail.map.last-update' | translate }}:
+            {{ location.recordedAt | date:'dd/MM/yyyy HH:mm:ss':displayTimezone }}
+          </p>
+        } @else if (!store.locationLoading()) {
+          <div class="no-location">
+            <mat-icon>location_off</mat-icon>
+            <span>{{ 'tracking.devices.detail.map.no-location' | translate }}</span>
+          </div>
+        }
+
+        <p class="accuracy-note">{{ 'tracking.devices.detail.map.accuracy-note' | translate }}</p>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

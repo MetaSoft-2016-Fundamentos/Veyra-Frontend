@@ -687,6 +687,7 @@
       "activate-iot": "Habilitar acceso IoT",
       "revoke-iot": "Revocar acceso IoT",
       "view-telemetry": "Ver telemetría",
+      "view-location": "Ver ubicación",
       "not-applicable": "No aplica",
       "no-data": "No hay dispositivos registrados",
       "unassigned": "Sin asignar",
@@ -749,7 +750,14 @@
         "last-reading": "Última lectura",
         "no-telemetry": "Aún no hay telemetría",
         "telemetry-history": "Lecturas recientes",
-        "timestamp": "Hora"
+        "timestamp": "Hora",
+        "map": {
+          "refresh": "Actualizar",
+          "back": "Volver al dispositivo",
+          "last-update": "Última actualización",
+          "no-location": "Aún no se recibió ninguna ubicación",
+          "accuracy-note": "La ubicación se actualiza automáticamente cada 5 segundos."
+        }
       },
       "form": {
         "new-title": "Registrar dispositivo",
@@ -1141,7 +1149,8 @@
       "assign-device": "Could not assign the device.",
       "unassign-device": "Could not unassign the device.",
       "change-status": "Could not change device status.",
-      "change-iot-status": "Could not change IoT status."
+      "change-iot-status": "Could not change IoT status.",
+      "load-location": "Could not load the device location."
     },
     "hcm": {
       "create-staff": "Could not create staff member.",
@@ -1538,6 +1547,11 @@
           "title": "Detalle del dispositivo",
           "module": "Tracking",
           "description": "Información y telemetría del dispositivo"
+        },
+        "location": {
+          "title": "Ubicación del dispositivo",
+          "module": "Tracking",
+          "description": "Ubicación GPS en vivo en el mapa"
         }
       }
     },

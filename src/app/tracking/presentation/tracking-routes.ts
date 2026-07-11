@@ -8,17 +8,21 @@ const assignDeviceForm = () =>
  import('./components/assign-device-form/assign-device-form').then(m => m.AssignDeviceForm);
 const deviceDetail = () =>
   import('./views/device-detail/device-detail').then(m => m.DeviceDetail);
+const deviceLocation = () =>
+  import('./views/device-location/device-location').then(m => m.DeviceLocation);
 
 export const trackingPaths = {
   devices: 'devices',
   deviceAssign: 'devices/:id/assign',
   deviceDetail: 'devices/:id/detail',
+  deviceLocation: 'devices/:id/location',
 } as const;
 
 export const trackingNav = {
   devices: () => ['/tracking', trackingPaths.devices],
   deviceAssign: (id: number | string) => ['/tracking', 'devices', id, 'assign'],
   deviceDetail: (id: number | string) => ['/tracking', 'devices', id, 'detail'],
+  deviceLocation: (id: number | string) => ['/tracking', 'devices', id, 'location'],
 } as const;
 
 const trackingRoutes: Routes = [
@@ -56,6 +60,15 @@ const trackingRoutes: Routes = [
     loadComponent: deviceDetail,
     page: {
       ...routePageKeys('tracking.devices.detail'),
+      showBackButton: true,
+    },
+  }),
+  definePageRoute({
+    path: trackingPaths.deviceLocation,
+    name: 'tracking.devices.location',
+    loadComponent: deviceLocation,
+    page: {
+      ...routePageKeys('tracking.devices.location'),
       showBackButton: true,
     },
   }),
